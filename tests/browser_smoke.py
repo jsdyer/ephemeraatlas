@@ -33,6 +33,19 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator("#cards .card").first.wait_for()
                 assert "Collection could not load" not in page.locator("#status").inner_text()
+                plate = page.locator('#preview-plate')
+                for width in (360, 1280):
+                    page.set_viewport_size({'width': width, 'height': 800})
+                    assert plate.bounding_box()['y'] < 500
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                page.locator('#preview-card').select_option('rapids')
+                assert '2017659417' in page.locator('#preview-record').get_attribute('href')
+                assert 'far bank' in page.locator('#stereo-landmark').inner_text()
+                wipe = page.locator('#preview-wipe')
+                wipe.press('Home')
+                assert page.locator('#stereo-crop').get_attribute('width') == '0'
+                wipe.press('End')
+                assert page.locator('#stereo-crop').get_attribute('width') == '332'
                 initial_count = page.locator("#count").inner_text()
                 page.locator('#nineties').click()
                 page.wait_for_function("document.querySelector('#from').value === '1890'")

@@ -38,7 +38,7 @@ Source title, dates, notes and subjects retain their original wording. Four sele
 
 The publisher describes items in this release as having no known **U.S.** copyright restrictions. Metadata is CC0 1.0. Each detail view repeats the release’s scope and links to the original record for current information. Image links come from the item’s `First Image` field and use NYPL’s documented preview size; NYPL images are not copied into this repository. No present-day global public-domain guarantee is made. Credit: **From The New York Public Library**.
 
-Search terms and comparison choices stay in tab memory. No user input is saved by default. Optional scan previews and original-record links contact NYPL; source pages can carry additional rights information. The decorative paper arrangement is original CSS illustration, not a historical scan. The shared CoolCode counter records aggregate tool opens, not queries.
+Search terms and comparison choices stay in tab memory. No user input is saved by default. Optional scan previews and original-record links contact NYPL; source pages can carry additional rights information. The two Library of Congress stereographs on the opening screen load from the tool itself. The shared CoolCode counter records aggregate tool opens, not queries.
 
 ## Expand or customize
 
@@ -79,6 +79,8 @@ python3 scripts/build.py
 The collector only writes public normalized metadata and provenance. Bulky upstream CSVs stay in ignored `.cache/`. `--use-cache` is a developer convenience only when that cache belongs to the configured revision. Git history retains prior committed editions; use a revision or save the metadata download to keep a particular selection.
 
 No recurring schedule is enabled: the upstream is a fixed archived release. A manual workflow or local collector refresh is sufficient. This avoids describing a new retrieval as newly published historical data.
+
+The opening stereograph viewer uses the same two scans and eye coordinates as Stereo Desk. Move the divider or use the arrow keys to reveal either eye. Pick Niagara rapids to compare the foreground waves against the tree line. Each photograph links to its Library of Congress record.
 
 ## Implementation and verification
 
