@@ -39,8 +39,10 @@ def main():
                 page.locator("#cards .card").first.wait_for()
                 assert page.locator('#count').inner_text() == '5,144 matching items of 24,859'
                 assert page.locator('#timeline .period').count() == 10
-                assert page.locator('.record-title').first.evaluate("e => getComputedStyle(e).outlineWidth") == '0px'
-                assert page.locator('.preset').first.evaluate("e => getComputedStyle(e).outlineWidth") == '0px'
+                page.locator('#timeline-heading').click()
+                for control in (page.locator('.record-title').first, page.locator('.preset').first):
+                    outline = control.evaluate("e => [e.matches(':focus-visible'), getComputedStyle(e).outlineStyle]")
+                    assert outline == [False, 'none'], outline
                 last_preset = page.locator('.preset').last
                 last_preset.focus()
                 page.keyboard.press('Tab')
