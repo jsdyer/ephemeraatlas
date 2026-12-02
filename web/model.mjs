@@ -1,5 +1,6 @@
 export const COLUMNS=['id','title','dates','start','end','genres','places','subjects','contributors','publisher','collection','image','notes','pages'];
 export const UUID=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
+const fold = value => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const list=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');
 export function decodeCatalogue(data){
  if(!data||data.schema!=='coolcode.ephemera.v1'||JSON.stringify(data.columns)!==JSON.stringify(COLUMNS)||!Array.isArray(data.records)||!data.records.length||data.records.length>200000||!data.collections||Array.isArray(data.collections)||typeof data.collections!=='object'||typeof data.rights!=='string'||!Number.isFinite(Date.parse(data.capturedAt)))throw Error('Unrecognized collection file.');
@@ -8,20 +9,40 @@ export function decodeCatalogue(data){
   if(!Array.isArray(row)||row.length!==COLUMNS.length)throw Error('Invalid record shape.');
   const r=Object.fromEntries(COLUMNS.map((k,i)=>[k,row[i]]));
   if(!UUID.test(r.id)||seen.has(r.id)||typeof r.title!=='string'||!r.title||![r.dates,r.genres,r.places,r.subjects,r.contributors,r.publisher].every(list)||![r.start,r.end].every(x=>x===null||(Number.isInteger(x)&&x>=1000&&x<=2999))||typeof r.collection!=='string'||typeof r.image!=='string'||typeof r.notes!=='string'||!Number.isInteger(r.pages)||r.pages<0)throw Error('Invalid or duplicate collection record.');
-  seen.add(r.id);r.collectionTitle=data.collections[r.collection]||'Uncollected item';r.search=[r.title,...r.dates,...r.genres,...r.places,...r.subjects,...r.contributors,...r.publisher,r.collectionTitle,r.notes].join(' ').toLocaleLowerCase();return r;
+  seen.add(r.id);r.collectionTitle=data.collections[r.collection]||'Uncollected item';r.search=fold([r.title,...r.dates,...r.genres,...r.places,...r.subjects,...r.contributors,...r.publisher,r.collectionTitle,r.notes].join(' '));r.placeSearch=r.places.map(fold);return r;
  });return {...data,records};
 }
-export function selectRecords(records,{query='',genre='',place='',collection='',from='',to='',undated=true,sort='oldest'}={}){
- const words=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean),p=place.toLocaleLowerCase().trim();
+export function selectRecords(records,{query='',genre='',place='',collection='',from='',to='',undated=true,earliestOnly=false,sort='oldest'}={}){
+ const words=fold(query).trim().split(/\s+/).filter(Boolean),p=fold(place).trim();
  const low=from===''?null:Number(from),high=to===''?null:Number(to);
  if((low!==null&&(!Number.isInteger(low)||low<1000||low>2999))||(high!==null&&(!Number.isInteger(high)||high<1000||high>2999))||(low!==null&&high!==null&&low>high))throw Error('Use years from 1000 to 2999, with the start no later than the end.');
- return records.filter(r=>words.every(w=>r.search.includes(w))&&(!genre||r.genres.includes(genre))&&(!collection||r.collection===collection)&&(!p||r.places.some(v=>v.toLocaleLowerCase().includes(p)))&&(r.start===null?undated:((low===null||(r.end??r.start)>=low)&&(high===null||r.start<=high)))).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):(a.start===null&&b.start===null?0:a.start===null?1:b.start===null?-1:(a.start-b.start)*(sort==='newest'?-1:1))||a.title.localeCompare(b.title));
+ return records.filter(r=>words.every(w=>r.search.includes(w))&&(!genre||r.genres.includes(genre))&&(!collection||r.collection===collection)&&(!p||r.placeSearch.some(v=>v.includes(p)))&&(r.start===null?undated:((low===null||(earliestOnly?r.start:(r.end??r.start))>=low)&&(high===null||r.start<=high)))).sort((a,b)=>sort==='title'?a.title.localeCompare(b.title):(a.start===null&&b.start===null?0:a.start===null?1:b.start===null?-1:(a.start-b.start)*(sort==='newest'?-1:1))||a.title.localeCompare(b.title));
 }
-export function timeline(records){
- const years=records.map(x=>x.start).filter(x=>x!==null);if(!years.length)return [];
- const min=Math.min(...years),max=Math.max(...years),step=max-min>300?50:max-min>180?25:10,counts=new Map();
- for(const year of years){const start=Math.floor(year/step)*step;counts.set(start,(counts.get(start)||0)+1);}
- return Array.from(counts,([year,count])=>({year,end:year+step-1,count})).sort((a,b)=>a.year-b.year);
+export function timeline(records, from = '', to = '') {
+  const counts = new Map();
+  let min = Infinity, max = -Infinity;
+  const low = from === '' ? null : Number(from);
+  const high = to === '' ? null : Number(to);
+  for (const {start} of records) {
+    if (start === null || (low !== null && start < low) || (high !== null && start > high)) continue;
+    counts.set(start, (counts.get(start) ?? 0) + 1);
+    min = Math.min(min, start);
+    max = Math.max(max, start);
+  }
+  if (!counts.size) return [];
+  min = low ?? min;
+  max = high ?? max;
+  const span = max - min + 1;
+  const step = [1, 5, 10, 25, 50, 100, 200].find(width => Math.ceil(span / width) <= 16);
+  const bins = [];
+  const first = Math.floor(min / step) * step;
+  for (let start = first; start <= max; start += step) {
+    const year = Math.max(start, min), end = Math.min(start + step - 1, max);
+    let count = 0;
+    for (let y = year; y <= end; y++) count += counts.get(y) ?? 0;
+    bins.push({year, end, count});
+  }
+  return bins;
 }
 export function sourceUrl(record){if(!UUID.test(record.id))throw Error('Invalid source ID');return `https://digitalcollections.nypl.org/items/${record.id}`;}
 export function imageUrl(record){return /^[a-zA-Z0-9_-]+$/.test(record.image)?`https://images.nypl.org/index.php?id=${encodeURIComponent(record.image)}&t=r`:null;}

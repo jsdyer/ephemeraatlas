@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import os
 import shutil
 import tempfile
 import threading
@@ -24,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch()
+                browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -32,6 +33,36 @@ def main():
                 page.locator("#cards .card").first.wait_for()
                 assert "Collection could not load" not in page.locator("#status").inner_text()
                 initial_count = page.locator("#count").inner_text()
+                page.locator('#nineties').click()
+                page.wait_for_function("document.querySelector('#from').value === '1890'")
+                page.reload()
+                page.locator("#cards .card").first.wait_for()
+                assert page.locator('#count').inner_text() == '5,144 matching items of 24,859'
+                assert page.locator('#timeline .period').count() == 10
+                assert page.locator('.record-title').first.evaluate("e => getComputedStyle(e).outlineWidth") == '0px'
+                assert page.locator('.preset').first.evaluate("e => getComputedStyle(e).outlineWidth") == '0px'
+                last_preset = page.locator('.preset').last
+                last_preset.focus()
+                page.keyboard.press('Tab')
+                focused = page.locator(':focus')
+                assert '1890' in focused.get_attribute('aria-label')
+                assert focused.evaluate("e => getComputedStyle(e).outlineWidth") == '3px'
+                page.keyboard.press('Enter')
+                assert page.locator('#count').inner_text().startswith('67 matching items')
+                assert page.locator('#earliest').is_checked()
+                assert page.locator('#timeline-heading').evaluate("e => e === document.activeElement")
+                page.keyboard.press('Tab')
+                assert page.locator('#back-period').evaluate("e => e === document.activeElement")
+                page.keyboard.press('Enter')
+                assert page.locator('#count').inner_text().startswith('5,144 matching items')
+                assert not page.locator('#earliest').is_checked()
+                page.set_viewport_size({'width': 360, 'height': 800})
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.locator('#timeline button').last.click()
+                assert page.locator('#from').input_value() == '1899'
+                assert page.locator('#count').inner_text().startswith('588 matching items')
+                page.locator('#reset').click()
+                page.set_viewport_size({'width': 1280, 'height': 1000})
                 page.locator("#query").fill("railroad")
                 assert page.locator("#cards .card").count() > 0
                 page.locator(".record-title").first.click()

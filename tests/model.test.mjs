@@ -24,3 +24,28 @@ test('bounded downloads reject HTTP errors and retain successful bytes',async()=
  await assert.rejects(fetchBounded('./bad',1024,100,async()=>({ok:false,status:503})),/HTTP 503/);
  const bytes=await fetchBounded('./good',1024,100,async()=>({ok:true,body:new Blob(['good']).stream()}));assert.equal(new TextDecoder().decode(bytes),'good');
 });
+
+test('a decade shows ten annual buckets with explicit zero years', () => {
+ const rows = [{start:1889}, {start:1890}, {start:1890}, {start:1893}, {start:null}];
+ const bins = timeline(rows, '1890', '1899');
+ assert.deepEqual(bins.map(b => b.count), [2,0,0,1,0,0,0,0,0,0]);
+ assert.ok(bins.every(b => b.year === b.end));
+ assert.deepEqual(timeline(rows, '1894', '1895'), []);
+});
+
+test('selecting a timeline bin matches its displayed count even for ranges', () => {
+ const rows = fixture();
+ assert.equal(selectRecords(rows, {from:'1900',to:'1900',undated:false}).length, 1);
+ assert.equal(selectRecords(rows, {from:'1900',to:'1900',undated:false,earliestOnly:true}).length, 0);
+ const bins = timeline(rows);
+ for (const bin of bins) {
+  const results = selectRecords(rows, {from:bin.year,to:bin.end,undated:false,earliestOnly:true});
+  assert.equal(results.length, bin.count);
+ }
+ assert.ok(bins.every((bin, i) => i === 0 || bin.year === bins[i-1].end + 1));
+});
+
+test('place and text searches accept accents without altering the recorded spelling', () => {
+ const rows = decodeCatalogue(raw([row(1,'Un été à Montréal',1898,null,'Postcards',['Montréal'])])).records;
+ assert.equal(selectRecords(rows, {query:'ete Montreal',place:'montreal'})[0].title, 'Un été à Montréal');
+});
