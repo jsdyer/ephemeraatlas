@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stereo Desk · Align two Niagara Falls stereographs · Ephemera Atlas</title>
+  <meta name="description" content="Align two historic Niagara Falls stereographs by hand. Switch between the original left and right views of a suspension bridge and the rapids from Library of Congress scans.">
+  {{DESK_CANONICAL}}
+  <link rel="stylesheet" href="./desk.css">
+  <script type="module" src="./desk.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#desk-main">Skip to desk</a>
+  <header><nav aria-label="Breadcrumb"><a href="../">Ephemera Atlas</a> <span aria-hidden="true">/</span> Stereo Desk</nav><a href="#sources">Original cards ↓</a></header>
+  <main id="desk-main">
+    <div class="intro">
+      <h1>Stereo <em>Desk</em></h1>
+      <p>Look twice at Niagara Falls. Switch between the photographs on a stereograph card to see how a nearby railing or a crest of water shifts against the distance.</p>
+    </div>
+    <noscript><p class="notice">The alignment controls need JavaScript. Both complete cards and their catalogue records are available below.</p></noscript>
+    <p id="desk-error" class="notice" role="status" hidden></p>
+    <section id="viewer" aria-label="Stereograph alignment desk" hidden>
+      <div class="scan-frame">
+        <div class="plate-label"><span>Viewing plate</span><span id="view-label">Overlay</span></div>
+        <canvas width="332" height="280" id="plate" tabindex="0" aria-label="Aligned stereograph crops" aria-describedby="adjust-help">The complete cards and a description of each view follow the controls.</canvas>
+        <div class="compare-strip">
+        <button id="hold" type="button">Hold to compare eyes</button>
+        <p class="hint" id="hold-help">Press for the right eye. Release for the left.</p>
+        </div>
+        <div class="frame-foot"><span>Library of Congress</span><span id="plate-id">1s08061</span></div>
+      </div>
+      <div class="controls">
+        <label for="choose-card">Choose a card</label>
+        <select id="choose-card"><option value="bridge">Suspension bridge</option><option value="rapids">Niagara rapids</option></select>
+        <fieldset id="views"><legend>View</legend>
+          <div class="modes">
+            <label><input type="radio" name="view" value="left"><span>Left</span></label>
+            <label><input type="radio" name="view" value="overlay" checked><span>Overlay</span></label>
+            <label><input type="radio" name="view" value="right"><span>Right</span></label>
+          </div>
+        </fieldset>
+        <div class="alignment"><h2>Align the right eye</h2><button id="reset" type="button">Reset</button></div>
+        <p class="hint" id="adjust-help">Drag the overlay, use the sliders, or focus the plate and press the arrow keys.</p>
+        <div class="axis"><label for="horizontal">Horizontal</label><output id="x-out" for="horizontal">0 px</output><input id="horizontal" type="range" min="-20" max="20" value="0"></div>
+        <div class="axis"><label for="vertical">Vertical</label><output id="y-out" for="vertical">0 px</output><input id="vertical" type="range" min="-20" max="20" value="0"></div>
+      </div>
+      <p id="landmark" class="landmark">The distant bridge tower lines up at the starting position. Look along the rail beside the pedestrian as you switch eyes.</p>
+    </section>
+    <section id="sources" aria-labelledby="cards-heading">
+      <h2 id="cards-heading">The original cards</h2>
+      <p>A stereograph places two photographs taken from slightly different positions side by side. The viewer crops each photograph from the same scan and starts with a distant detail aligned. Each step shifts the right crop by one source pixel. The full scans below preserve the borders and printed lettering.</p>
+      <p>The Library of Congress catalogues both cards as <strong>between 1860 and 1930</strong> and gives the rights advisory <q>No known restrictions on publication.</q> These two cards are a separate selection from the NYPL catalogue on the Ephemera Atlas homepage.</p>
+      <div class="sources-grid">
+        <figure id="bridge"><a href="./1s08061.jpg"><img src="./1s08061.jpg" width="1024" height="532" alt="Two views along a suspension bridge show a distant tower and a man by the right-hand railing."></a>
+          <figcaption><h3>New suspension bridge. Niagara Falls</h3><p>Watch the near rail shift against the far tower. The full mount reads “American Views.” on the left and “Standard Series.” on the right.</p><p class="identifier">LC-DIG-stereo-1s08061</p>
+          <a href="https://www.loc.gov/pictures/item/2017659422/">Library of Congress record</a> · <a href="https://tile.loc.gov/storage-services/service/pnp/stereo/1s00000/1s08000/1s08000/1s08061v.jpg">Source JPEG</a></figcaption>
+        </figure>
+        <figure id="rapids"><a href="./1s08056.jpg"><img src="./1s08056.jpg" width="1024" height="547" loading="lazy" alt="A stereo pair on a yellow card shows white water rolling toward the camera under a low tree-lined horizon."></a>
+          <figcaption><h3>Niagara Falls</h3><p>The trees along the far bank make a steady reference. Compare the near white-water crests while you align that tree line.</p><p class="identifier">LC-DIG-stereo-1s08056</p>
+          <a href="https://www.loc.gov/pictures/item/2017659417/">Library of Congress record</a> · <a href="https://tile.loc.gov/storage-services/service/pnp/stereo/1s00000/1s08000/1s08000/1s08056v.jpg">Source JPEG</a></figcaption>
+        </figure>
+      </div>
+      <p><a href="https://www.loc.gov/pictures/collection/stereo/">Explore the Library of Congress Stereograph Cards collection</a></p>
+    </section>
+  </main>
+  <footer><a href="../">Ephemera Atlas</a><a href="https://coolcode.ca/">CoolCode.ca</a></footer>
+</body>
+</html>

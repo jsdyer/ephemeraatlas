@@ -7,6 +7,7 @@ import re
 import shutil
 import tempfile
 from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 
 from decade_page import write_decade_page
 
@@ -77,6 +78,15 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         write_decade_page(stage, tool, on_coolcode)
+        desk = stage / 'stereo-desk/index.html'
+        canonical = '<link rel="canonical" href="https://coolcode.ca' + tool['url'] + 'stereo-desk/">'
+        desk.write_text(desk.read_text(encoding='utf-8').replace('{{DESK_CANONICAL}}', canonical if on_coolcode else ''), encoding='utf-8')
+        if on_coolcode:
+            root_url = 'https://coolcode.ca' + tool['url']
+            sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
+            for path in ('', '1890s/', 'stereo-desk/'):
+                ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = root_url + path
+            ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
         (stage / ".nojekyll").touch()
         if output.exists():
             shutil.rmtree(output)

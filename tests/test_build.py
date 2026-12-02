@@ -1,3 +1,4 @@
+from hashlib import sha256
 import json
 from pathlib import Path
 import shutil
@@ -33,6 +34,23 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_stereo_sources_and_discovery(self):
+        build(self.root)
+        output = self.root / 'dist'
+        route = 'https://coolcode.ca/ephemeraatlas/stereo-desk/'
+        desk = output / 'stereo-desk'
+        page = (desk / 'index.html').read_text()
+        self.assertIn(f'rel="canonical" href="{route}"', page)
+        self.assertIn(route, (output / 'sitemap.xml').read_text())
+        self.assertIn('href="./stereo-desk/"', (output / 'index.html').read_text())
+        for record, name, checksum in (
+            ('2017659422', '1s08061', '3fca91f642781f16b781ee03e418391884ca2225ab1c5a1656d6b75141290c3d'),
+            ('2017659417', '1s08056', '894d5ffb18caec5ac1e17d60a076f21bf1d454a74e2512996a0a0c39f30fd9a2'),
+        ):
+            self.assertIn(f'https://www.loc.gov/pictures/item/{record}/', page)
+            self.assertIn(f'{name}v.jpg', page)
+            self.assertEqual(sha256((desk / (name + '.jpg')).read_bytes()).hexdigest(), checksum)
 
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [

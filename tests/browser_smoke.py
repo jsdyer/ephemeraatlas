@@ -7,6 +7,7 @@ import shutil
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
+from stereo_desk import check_desk
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -100,6 +101,7 @@ def main():
                 page.wait_for_function("document.querySelector('#count').textContent.includes('3,504 matching items')")
                 assert page.locator('#earliest').is_checked()
                 assert not errors, errors
+                check_desk(browser, f"http://127.0.0.1:{server.server_port}/example-tool/")
                 browser.close()
             print("Browser checks passed: search, source details, comparison, export, no-results recovery and mobile layout")
         finally:

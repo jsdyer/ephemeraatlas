@@ -3,12 +3,25 @@
 An expandable browser archive explorer for NYPL historical menus, postcards, pamphlets and cigarette cards. Search the complete selected metadata locally, filter by recorded place, genre, collection and overlapping year range, inspect original records, compare two items, and export results or a dated record receipt.
 
 <!-- coolcode:guide -->
-Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated.
+Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated. Stereo Desk lets you align two Library of Congress stereographs of Niagara Falls and switch between their left and right views.
 <!-- /coolcode:guide -->
 
 [Browse the annual counts and three original NYPL records](https://coolcode.ca/ephemeraatlas/1890s/), or [open the 1890–1899 collection](https://coolcode.ca/ephemeraatlas/#years=1890-1899). Shared year ranges use a URL fragment and open with undated items excluded.
 
-## Sources and coverage
+## Stereo Desk
+
+[Align the two Niagara stereographs](https://coolcode.ca/ephemeraatlas/stereo-desk/). Drag the right view, use the alignment sliders or press arrow keys on the viewing plate to match one landmark. Hold the comparison button to see the right eye and release for the left. The Left, Overlay and Right settings also work with a single tap or a keyboard. On the bridge card, align the distant tower and watch the near railing as you switch eyes.
+
+Both original JPEGs are bundled unmodified from the Library of Congress Stereograph Cards collection. The desk crops a 332 × 280 pixel rectangle in each eye, starting at the far tower or tree line. The controls translate the right-eye crop by up to 20 source pixels on either axis. The complete scans, item titles, descriptions and records are present in the HTML with JavaScript disabled. Alignment stays in the tab. These two scans sit outside the NYPL search counts and refresh process.
+
+| Library of Congress record | Reproduction number | Catalogue date |
+| --- | --- | --- |
+| [New suspension bridge. Niagara Falls](https://www.loc.gov/pictures/item/2017659422/) | LC-DIG-stereo-1s08061 | between 1860 and 1930 |
+| [Niagara Falls](https://www.loc.gov/pictures/item/2017659417/) | LC-DIG-stereo-1s08056 | between 1860 and 1930 |
+
+Both source records give the rights advisory “No known restrictions on publication.” The [Stereograph Cards collection](https://www.loc.gov/pictures/collection/stereo/) provides background on the format. Source JPEG links are provided beside each full card in the desk.
+
+## NYPL sources and coverage
 
 - [Official NYPL public-domain data and field definitions](https://github.com/NYPL-publicdomain/data-and-utilities)
 - [Pinned source revision](https://github.com/NYPL-publicdomain/data-and-utilities/tree/cb1332fcdc58b7a06917d013de63a4b915629530)
@@ -23,7 +36,7 @@ Source title, dates, notes and subjects retain their original wording. Four sele
 
 ## Rights and privacy
 
-The publisher describes items in this release as having no known **U.S.** copyright restrictions. Metadata is CC0 1.0. Each detail view repeats the release’s scope and links to the original record for current information. Image links come from the item’s `First Image` field and use NYPL’s documented preview size; images are not copied into this repository. No present-day global public-domain guarantee is made. Credit: **From The New York Public Library**.
+The publisher describes items in this release as having no known **U.S.** copyright restrictions. Metadata is CC0 1.0. Each detail view repeats the release’s scope and links to the original record for current information. Image links come from the item’s `First Image` field and use NYPL’s documented preview size; NYPL images are not copied into this repository. No present-day global public-domain guarantee is made. Credit: **From The New York Public Library**.
 
 Search terms and comparison choices stay in tab memory. No user input is saved by default. Optional scan previews and original-record links contact NYPL; source pages can carry additional rights information. The decorative paper arrangement is original CSS illustration, not a historical scan. The shared CoolCode counter records aggregate tool opens, not queries.
 

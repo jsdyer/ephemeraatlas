@@ -1,7 +1,7 @@
 {
   "id": "ephemeraatlas",
   "title": "Ephemera Atlas",
-  "description": "Search historical menus, postcards and pamphlets by date, place and subject, then inspect original scans.",
+  "description": "Search historical menus, postcards and pamphlets by date and place, or align two Niagara Falls stereographs.",
   "category": "media",
   "tags": [
     "archives",
@@ -9,7 +9,8 @@
     "postcards",
     "pamphlets",
     "NYPL",
-    "ephemera"
+    "ephemera",
+    "stereographs"
   ],
   "icon": "library-big",
   "url": "/ephemeraatlas/",
@@ -18,12 +19,16 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Selected NYPL public-domain metadata from its 30 December 2015 archive; searched locally."
+    "detail": "Selected NYPL metadata from its 30 December 2015 archive and two Library of Congress stereograph scans."
   },
   "use_cases": [
     {
       "path": "1890s/",
       "title": "1890s menus, postcards and pamphlets by year"
+    },
+    {
+      "path": "stereo-desk/",
+      "title": "Stereo Desk · Align two Niagara Falls stereographs"
     }
   ]
 }

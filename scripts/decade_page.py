@@ -3,7 +3,6 @@ from collections import Counter
 from html import escape
 import gzip
 import json
-from xml.etree import ElementTree as ET
 
 EXAMPLES = (
     '1c2f7eb0-c531-012f-ce08-58d385a7bc34',
@@ -66,8 +65,3 @@ def write_decade_page(stage, tool, on_coolcode):
     folder = stage / '1890s'
     folder.mkdir()
     (folder / 'index.html').write_text(page, encoding='utf-8')
-    if on_coolcode:
-        sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-        for url in [root_url, root_url + '1890s/']:
-            ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = url
-        ET.ElementTree(sitemap).write(stage / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
