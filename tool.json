@@ -19,5 +19,11 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Selected NYPL public-domain metadata from its 30 December 2015 archive; searched locally."
-  }
+  },
+  "use_cases": [
+    {
+      "path": "1890s/",
+      "title": "1890s menus, postcards and pamphlets by year"
+    }
+  ]
 }

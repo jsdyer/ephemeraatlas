@@ -89,6 +89,14 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.locator('.decade-entry a').click()
+                assert '5,144' in page.locator('.decade-guide').inner_text()
+                assert page.locator('.decade-guide tbody tr').count() == 10
+                assert page.locator('a[href^="https://digitalcollections.nypl.org/items/"]').count() == 3
+                assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                page.get_by_role('link', name='1898', exact=True).click()
+                page.wait_for_function("document.querySelector('#count').textContent.includes('3,504 matching items')")
+                assert page.locator('#earliest').is_checked()
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: search, source details, comparison, export, no-results recovery and mobile layout")

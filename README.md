@@ -6,7 +6,7 @@ An expandable browser archive explorer for NYPL historical menus, postcards, pam
 Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated.
 <!-- /coolcode:guide -->
 
-[Open the 1890–1899 collection](https://coolcode.ca/ephemeraatlas/#years=1890-1899). Shared year ranges use a URL fragment and open with undated items excluded.
+[Browse the annual counts and three original NYPL records](https://coolcode.ca/ephemeraatlas/1890s/), or [open the 1890–1899 collection](https://coolcode.ca/ephemeraatlas/#years=1890-1899). Shared year ranges use a URL fragment and open with undated items excluded.
 
 ## Sources and coverage
 

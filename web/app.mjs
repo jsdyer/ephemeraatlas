@@ -13,7 +13,7 @@ function change() {
   try {
     filtered = selectRecords(data.records, current);
     if (location.hash.startsWith('#years=') &&
-        (location.hash !== `#years=${current.from}-${current.to}` || current.undated || current.earliestOnly ||
+        (location.hash !== `#years=${current.from}-${current.to}${current.earliestOnly ? '&match=earliest' : ''}` || current.undated ||
          current.query || current.genre || current.place || current.collection || current.sort !== 'oldest')) {
       history.replaceState(null, '', location.pathname + location.search + '#explore');
     }
@@ -91,11 +91,12 @@ function reset() {
 }
 
 function openYearRange() {
-  const match = /^#years=([1-2][0-9]{3})-([1-2][0-9]{3})$/.exec(location.hash);
+  const match = /^#years=([1-2][0-9]{3})-([1-2][0-9]{3})(&match=earliest)?$/.exec(location.hash);
   if (!data || !match || match[1] > match[2]) return false;
   clearControls();
   $('from').value = match[1];
   $('to').value = match[2];
+  $('earliest').checked = Boolean(match[3]);
   $('undated').checked = false;
   change();
   $('explore').scrollIntoView({block:'start', behavior:'instant'});

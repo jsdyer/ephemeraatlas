@@ -18,3 +18,15 @@ button.period:hover .period-bar, button.period:focus-visible .period-bar { backg
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: clamp(4rem, 20vw, 5.5rem); }
 }
+
+.decade-guide { max-width: 58rem; margin: 0 auto; padding-top: 2.5rem; padding-bottom: 4rem; }
+.decade-guide h1 { font: normal clamp(2.4rem,6vw,4.5rem)/1.04 Georgia,serif; }
+.decade-guide h2 { font: normal 1.7rem/1.25 Georgia,serif; margin: 2rem 0 .6rem; }
+.decade-guide p, .decade-guide li { line-height: 1.65; }
+.decade-guide li + li { margin-top: 1rem; }
+.decade-guide li p { margin: .2rem 0; color: var(--muted); }
+.decade-guide table { width: min(100%, 28rem); border-collapse: collapse; }
+.decade-guide caption, .decade-guide th, .decade-guide td { text-align: left; padding: .4rem .7rem; }
+.decade-guide th, .decade-guide td { border-bottom: 1px solid var(--line); }
+.decade-guide thead { background: var(--pink); }
+.decade-entry { margin: .6rem 0; }
