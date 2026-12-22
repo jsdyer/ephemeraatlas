@@ -33,6 +33,13 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.locator("#cards .card").first.wait_for()
                 assert "Collection could not load" not in page.locator("#status").inner_text()
+                links = page.locator('#canada [data-year]:visible')
+                assert links.count() == 6
+                assert '631165-51947' in links.nth(1).get_attribute('href')
+                page.select_option('#paper-year','1982')
+                assert '631166-51950' in links.nth(1).get_attribute('href')
+                page.select_option('#paper-year','all')
+                assert links.count() == 18
                 plate = page.locator('#preview-plate')
                 for width in (360, 1280):
                     page.set_viewport_size({'width': width, 'height': 800})

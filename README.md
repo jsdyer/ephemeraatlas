@@ -93,3 +93,9 @@ The opening stereograph viewer uses the same two scans and eye coordinates as St
 For a local preview, serve `dist/` through an HTTP server. Browsers need gzip `DecompressionStream` support; current Chrome, Edge, Firefox and Safari support this. The app reports an unsupported browser rather than showing invented or empty results. The raw `.json.gz` download remains accessible from the sources section.
 
 Related tools: [Art Timeline](https://coolcode.ca/arttimeline/), [Headline Vault](https://coolcode.ca/headlinevault/) and [Book Graveyard](https://coolcode.ca/bookgraveyard/).
+
+## Canadian company reports and savings bonds
+
+[Choose a report year](https://coolcode.ca/ephemeraatlas/#canada) to examine six companies in 1980, 1981 or 1982. The 18 Internet Archive identifiers were checked against the title, year and available PDF files on December 22, 2026. McGill Libraries supplies 17 reports and the University of Alberta’s Lynch collection supplies MacMillan Bloedel for 1981. For additions, check the item metadata and the holding library before adding a link to the table in `web/index.html`. Keep year labels tied to the report. Fiscal periods vary.
+
+The Bank of Canada Museum’s illustrated history supplies a separate campaign example on printed page 45. No scans are hosted here. Opening a link contacts its destination. The year selector is local and these sources are separate from the NYPL filters, counts and downloads.
